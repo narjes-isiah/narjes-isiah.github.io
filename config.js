@@ -27,44 +27,21 @@ window.MARIAGE = {
 
   // Section « Un mot de notre part » (chaque ligne = un paragraphe)
   motDesMaries: [
-    "Rendez-vous sous le soleil du Sud-Ouest pour célébrer, bien manger, profiter et partager beaucoup d'amour.",
-    "Le 26 juin 2027, on se dit oui, et on a hâte de vivre ce moment entourés de celles et ceux qu'on aime. Tu trouveras ici tout ce qu'il faut savoir pour profiter pleinement de la journée.",
-    "On a hâte de te retrouver, de trinquer et de danser avec toi !"
+    "We are getting married!",
+    "Pour cette journée, on a envie d'une chose : nos personnes préférées, de la joie, de bonnes choses à table, beaucoup de musique, quelques larmes probablement, et une piste de danse qu'on espère bien remplie.",
+    "Vous trouverez ici tout ce qu'il faut savoir pour profiter pleinement de la journée.",
+    "On a hâte de vous retrouver !"
   ],
   signature: "Narjes & Isiah",
 
   programme: [
-    { heure: "11h00", titre: "Rendez-vous chez les parents de la mariée",
-      lieu: "Colomiers", icone: "home" },
-    { heure: "12h00", titre: "Mariage civil", lieu: "Mairie de Toulouse", icone: "rings" },
-    { heure: "17h00", titre: "Cérémonie laïque", lieu: "La Bélonie, Marzens", icone: "heart" },
+    { heure: "16h30", titre: "Cérémonie laïque", lieu: "La Bélonie, Marzens", icone: "heart" },
     { heure: "18h45", titre: "Vin d'honneur", lieu: "La Bélonie, Marzens", icone: "glass" },
     { heure: "20h00", titre: "Dîner", lieu: "La Bélonie, Marzens", icone: "diner" },
     { heure: "23h00", titre: "Let's party", lieu: "La Bélonie, Marzens", icone: "party" }
   ],
 
   lieux: [
-    {
-      badge: "Rendez-vous",
-      titre: "Domicile de Narjes",
-      sousTitre: "Chez les parents de la mariée",
-      adresse: "4 chemin du Parget, 31770 Colomiers",
-      acces: [
-        "Rendez-vous à 11h00",
-        "Départ tous ensemble vers la mairie"
-      ]
-    },
-    {
-      badge: "Mariage civil",
-      titre: "Mairie de Toulouse",
-      sousTitre: "Le Capitole",
-      adresse: "Place du Capitole, 31000 Toulouse",
-      acces: [
-        "Métro ligne A, station Capitole (2 min à pied)",
-        "Parking souterrain Indigo Capitole ou Victor Hugo",
-        "Le centre-ville est piéton : on vous conseille de privilégier directement l'un des parkings indiqués et de prévoir quelques minutes d'avance pour rejoindre la mairie"
-      ]
-    },
     {
       badge: "Cérémonie & réception",
       titre: "La Bélonie",
@@ -79,19 +56,61 @@ window.MARIAGE = {
     }
   ],
 
+  // FAQ : « r » = un texte, ou une liste de paragraphes.
+  // Un paragraphe peut être { liste: [...] } pour une liste de lignes.
+  // « liens » rend cliquables les noms indiqués (ouverts dans un nouvel onglet).
+  // « moodboard » : images d'inspiration affichées sous la réponse (ex. "moodboard-1.jpg").
   faq: [
     {
-      q: "Y a-t-il un dress code ?",
-      r: "Oui ! Les couleurs du jour sont le bleu et le rose. À vous de les porter comme vous le sentez.",
-      couleurs: ["#7FA6DD", "#F2A9C6"]
+      q: "Et côté tenue ?",
+      r: [
+        "On compte sur vous pour jouer le jeu et sortir vos plus belles tenues !",
+        "Mesdames : de la couleur (sombre, flashy ou pastel, à vous de choisir) et de l'uni (on évite simplement les motifs et les tenues multicolores) !",
+        "Messieurs : carte blanche pour les couleurs, costume recommandé.",
+        "Venez on fleek, on s'occupe du reste ;)"
+      ],
+      moodboard: [
+        // ajoutez ici les images du moodboard, par ex. "moodboard-1.jpg", "moodboard-2.jpg"
+      ]
     },
     {
       q: "Les enfants sont-ils acceptés ?",
       r: "Le mariage de Narjes sans enfants ? Tu t'es vraiment posé la question ? Bien sûr qu'ils sont les bienvenus. Pensez simplement à nous prévenir en amont pour l'organisation."
     },
     {
-      q: "Des idées de lieux d'hébergement et d'activités à proximité ?",
-      r: "" // à compléter plus tard
+      q: "Où dormir ?",
+      r: [
+        "L'hébergement n'étant pas prévu sur place, pensez à réserver votre logement suffisamment tôt. Voici quelques hôtels à proximité de la Bélonie :",
+        { liste: [
+          "Château de Fiac Hôtel & Spa, Fiac · env. 10-15 min",
+          "Hôtel Restaurant Les Pasteliers, Lavaur · env. 15 min",
+          "ibis Styles Toulouse Lavaur, Lavaur · env. 15 min",
+          "Domaine d'En Fargou, Saint-Sulpice-la-Pointe · env. 25 min"
+        ] },
+        "Vous pouvez également regarder les Airbnb autour de Marzens, Fiac et Lavaur.",
+        "Vous pouvez aussi choisir de rentrer dormir à Toulouse après la soirée, où vous trouverez beaucoup plus de choix d'hébergements. Comptez environ 45 min à 1 h de route depuis le domaine du mariage."
+      ],
+      liens: {
+        "Château de Fiac Hôtel & Spa": "https://www.chateaudefiac.com/",
+        "Hôtel Restaurant Les Pasteliers": "https://lespasteliers.com/",
+        "ibis Styles Toulouse Lavaur": "https://all.accor.com/hotel/5230/index.fr.shtml",
+        "Domaine d'En Fargou": "https://www.domaine-denfargou.com/"
+      }
+    },
+    {
+      q: "Vous prolongez le week-end ?",
+      r: [
+        "Voici quelques idées pour profiter de la région si vous restez quelques jours :",
+        { liste: [
+          "Cordes-sur-Ciel · l'un des villages emblématiques du Tarn.",
+          "Les Jardins des Martels, à Giroussens · un jardin botanique de 3,5 hectares.",
+          "Le lac de Saint-Ferréol · pour une journée plus nature, entre baignade, balade, paddle ou canoë.",
+          "Le Golf des Étangs de Fiac · pour les amateurs de golf, tout près du domaine.",
+          "Toulouse ou Albi · si vous avez envie de profiter de votre passage dans la région pour découvrir l'une des deux villes."
+        ] },
+        "Vous pouvez aussi simplement ralentir et profiter des marchés, des villages et des bonnes tables des environs.",
+        "Une voiture reste le plus pratique pour découvrir la région et vous déplacer facilement."
+      ]
     },
     {
       q: "Y aura-t-il une urne à disposition le jour du mariage ?",
@@ -118,7 +137,7 @@ window.MARIAGE = {
       titre: "Profitons du moment",
       icone: "photo",
       texte: [
-        "Pendant les temps forts de la journée, on compte sur vous pour laisser les téléphones de côté. No worries, notre (superbe) photographe sera là pour immortaliser ces moments, alors laissez-la faire et profitons pleinement tous ensemble !"
+        "Pendant les temps forts de la journée, on compte sur vous pour laisser les téléphones de côté. No worries, notre (superbe) photographe sera là pour immortaliser ces moments !"
       ]
     }
   ],

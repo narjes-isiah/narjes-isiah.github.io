@@ -173,10 +173,28 @@ $("#contacts-liste").innerHTML = `<div class="temoins-groupes">${Object.entries(
   </div>`).join("")}</div>`;
 
 /* ---------- FAQ ---------- */
-$("#faq-liste").innerHTML = M.faq.map((f, i) => `
+function texteFaq(t, liens) {
+  let h = esc(t);
+  for (const [nom, url] of Object.entries(liens || {})) {
+    h = h.split(esc(nom)).join(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(nom)}</a>`);
+  }
+  return h;
+}
+function reponseFaq(f) {
+  if (!f.r || (Array.isArray(f.r) && !f.r.length)) return `<p><em class="a-venir">Bientôt complété ✨</em></p>`;
+  const blocs = Array.isArray(f.r) ? f.r : [f.r];
+  let h = blocs.map(b => b && b.liste
+    ? `<ul>${b.liste.map(l => `<li>${texteFaq(l, f.liens)}</li>`).join("")}</ul>`
+    : `<p>${texteFaq(b, f.liens)}</p>`).join("");
+  if (f.moodboard && f.moodboard.length) {
+    h += `<div class="moodboard">${f.moodboard.map(src => `<img src="${esc(src)}" alt="Inspiration tenue" loading="lazy">`).join("")}</div>`;
+  }
+  return h;
+}
+$("#faq-liste").innerHTML = M.faq.map(f => `
   <details class="apparait">
     <summary>${esc(f.q)}</summary>
-    <p>${f.r ? esc(f.r) : `<em class="a-venir">Bientôt complété ✨</em>`}${f.couleurs ? `<span class="couleurs">${f.couleurs.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span>` : ""}</p>
+    <div class="faq-reponse">${reponseFaq(f)}</div>
   </details>`).join("");
 
 /* ---------- Formulaire RSVP ---------- */
